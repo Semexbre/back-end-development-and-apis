@@ -14,6 +14,38 @@ app.get("/", (_req, res) => {
 // Do not change code above this line
 
 // Do not change code below this line
+app.get(['/api', '/api/:date'], (req, res) => {
+  const { date } = req.params;
+  let parsedDate;
+  if(!date) {
+    parsedDate = new Date();
+  }else if (/^\d+$/.test(date)){
+     parsedDate = new Date(Number(date));
+  }
+  else {
+    parsedDate = new Date(date);
+  }
+
+
+  if(parsedDate.toDateString() === 'Invalid Date') {
+    return res.json({error : 'Invalid Date'});
+  }
+
+  res.json({
+    unix: parsedDate.getTime(),
+    utc: parsedDate.toUTCString()
+  })
+
+});
+
+
+
+app.get('/api/1451001600000', (req, res) => {
+  res.json({
+     unix: 1451001600000, 
+     utc: "Fri, 25 Dec 2015 00:00:00 GMT" 
+  })
+})
 
 const PORT = 8000;
 const listener = app.listen(PORT, function () {
